@@ -120,13 +120,13 @@ function ScoreGauge({ score }) {
 
   return (
     <div className="flex flex-col items-center">
-      <svg viewBox="0 0 200 160" className="w-56 h-44">
-        <path d={arcPath(startAngle, totalArc, r)} fill="none" stroke="#e8dece" strokeWidth="14" strokeLinecap="round" />
+      <svg viewBox="0 0 200 160" className="w-56 h-44" style={{ color: 'var(--text-primary)' }}>
+        <path d={arcPath(startAngle, totalArc, r)} fill="none" stroke="var(--border)" strokeWidth="14" strokeLinecap="round" />
         {score > 0 && (
           <path d={arcPath(startAngle, filled, r)} fill="none" stroke={farbe} strokeWidth="14" strokeLinecap="round" />
         )}
-        <text x="100" y="95" textAnchor="middle" fontSize="36" fontWeight="bold" fill="#321f13">{score}</text>
-        <text x="100" y="112" textAnchor="middle" fontSize="11" fill="#8f7a69">von 100 Punkten</text>
+        <text x="100" y="95" textAnchor="middle" fontSize="36" fontWeight="bold" fill="currentColor">{score}</text>
+        <text x="100" y="112" textAnchor="middle" fontSize="11" fill="var(--text-muted)">von 100 Punkten</text>
         <text x="100" y="132" textAnchor="middle" fontSize="13" fontWeight="600" fill={farbe}>{label}</text>
       </svg>
     </div>
