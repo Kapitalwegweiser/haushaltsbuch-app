@@ -183,7 +183,7 @@ function TilgungsplanChart({ finanzierung }) {
           </p>
         </div>
         {hatSonder && plan.zinsenErsparnis > 0 && (
-          <div className="card col-span-2 text-center" style={{ background: '#edf7f2', borderColor: '#c0dfd3' }}>
+          <div className="card col-span-2 text-center" style={{ background: 'var(--hint-info-bg)', borderColor: 'var(--hint-info-border)' }}>
             <p className="text-xs text-brand-600 uppercase tracking-widest mb-1">Ersparnis durch Sondertilgungen</p>
             <p className="text-lg font-bold text-brand-600">
               − {Number(plan.zinsenErsparnis).toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })} Zinsen
@@ -302,7 +302,7 @@ function DokumentUpload({ dokument, onChange, label = 'Dokument hochladen' }) {
     <div>
       <p className="label mb-1">{label}</p>
       {dokument ? (
-        <div className="flex items-center gap-2 p-2.5 rounded-xl text-sm" style={{ background: '#f7f3ed', border: '1px solid #e8dece' }}>
+        <div className="flex items-center gap-2 p-2.5 rounded-xl text-sm" style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)' }}>
           <FileText size={15} className="text-brand-500 shrink-0" />
           <span className="flex-1 truncate text-navy-700 font-medium">{dokument.name}</span>
           <button
@@ -452,7 +452,7 @@ function MieterFormular({ initial = LEER_MIETER, onSpeichern, onAbbrechen, titel
           <input className="input" type="number" value={form.kaution} onChange={e => setForm({ ...form, kaution: e.target.value })} placeholder="0" />
         </div>
         {(form.kaltmiete || form.nebenkosten) && (
-          <div className="flex items-center rounded-xl px-3 py-2" style={{ background: '#edf7f2', border: '1px solid #c0dfd3' }}>
+          <div className="flex items-center rounded-xl px-3 py-2" style={{ background: 'var(--hint-info-bg)', border: '1px solid var(--hint-info-border)' }}>
             <div>
               <p className="text-xs text-brand-600 font-medium">Warmmiete (Netto)</p>
               <p className="text-base font-bold text-brand-700">{euro(+form.kaltmiete + +form.nebenkosten)}/Mo.</p>
@@ -461,7 +461,7 @@ function MieterFormular({ initial = LEER_MIETER, onSpeichern, onAbbrechen, titel
         )}
         {/* MwSt-Option */}
         <div className="sm:col-span-2">
-          <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: '#faf8f4', border: '1px solid #e8dece' }}>
+          <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)' }}>
             <input
               id="mwst_toggle"
               type="checkbox"
@@ -622,7 +622,7 @@ function MietverlaufBlock({ mieter, onSpeichern }) {
       )}
 
       {formOffen && (
-        <div className="rounded-xl p-3 space-y-3" style={{ background: '#faf8f4', border: '1px solid #e8dece' }}>
+        <div className="rounded-xl p-3 space-y-3" style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)' }}>
           <div className="flex flex-col gap-3">
             <div>
               <label className="label">Gültig ab</label>
@@ -752,7 +752,7 @@ function MieterTab({ immobilie, onSave }) {
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs px-2 py-0.5 rounded-full font-medium hidden sm:inline" style={{ background: '#c0dfd3', color: '#1f4d3a' }}>Aktueller Mieter</span>
+              <span className="text-xs px-2 py-0.5 rounded-full font-medium hidden sm:inline" style={{ background: 'var(--hint-info-border)', color: 'var(--hint-info-text)' }}>Aktueller Mieter</span>
               <button onClick={e => { e.stopPropagation(); bearbeiten(m) }} className="p-1.5 text-navy-400 hover:text-navy-700 rounded"><Edit2 size={14} /></button>
               <button onClick={e => { e.stopPropagation(); loeschen(m.id) }} className="p-1.5 text-red-400 hover:text-red-600 rounded"><Trash2 size={14} /></button>
               {offen ? <ChevronUp size={15} className="text-navy-400" /> : <ChevronDown size={15} className="text-navy-400" />}
@@ -760,14 +760,14 @@ function MieterTab({ immobilie, onSave }) {
           </button>
 
           {/* Details — nur wenn aufgeklappt */}
-          {offen && <div className="px-4 pb-4 space-y-4 border-t" style={{ borderColor: '#e8dece' }}>
+          {offen && <div className="px-4 pb-4 space-y-4 border-t" style={{ borderColor: 'var(--border)' }}>
           {/* Mietdaten */}
           <div className="flex flex-col gap-3 pt-3">
-            <div className="card bg-white">
+            <div className="card">
               <p className="text-xs text-navy-400 uppercase tracking-widest mb-1">Kaltmiete {aktuell.hatStaffel && <span className="text-brand-500">· aktuell</span>}{m.mwst_aktiv && <span className="text-amber-600"> · Netto</span>}</p>
               <p className="text-base font-bold text-brand-600">{euro(aktuell.kaltmiete)}/Mo.</p>
             </div>
-            <div className="card bg-white">
+            <div className="card">
               <p className="text-xs text-navy-400 uppercase tracking-widest mb-1">Nebenkosten{m.mwst_aktiv && <span className="text-amber-600"> · Netto</span>}</p>
               <p className="text-base font-bold text-navy-700">{euro(aktuell.nebenkosten)}/Mo.</p>
             </div>
@@ -776,7 +776,7 @@ function MieterTab({ immobilie, onSave }) {
               const mwst = m.mwst_aktiv ? netto * ((m.mwst_satz || 19) / 100) : 0
               return <>
                 {m.mwst_aktiv && (
-                  <div className="card bg-white" style={{ borderLeftWidth: '3px', borderLeftColor: '#d97706' }}>
+                  <div className="card" style={{ borderLeftWidth: '3px', borderLeftColor: '#d97706' }}>
                     <p className="text-xs text-amber-700 uppercase tracking-widest mb-1">MwSt. {m.mwst_satz || 19}% (§9 UStG)</p>
                     <p className="text-base font-bold text-amber-700">+ {euro(mwst)}/Mo.</p>
                     <p className="text-[10px] text-amber-600 mt-0.5">Durchlaufender Posten — ans Finanzamt abzuführen</p>
@@ -790,19 +790,19 @@ function MieterTab({ immobilie, onSave }) {
               </>
             })()}
             {m.kaution && (
-              <div className="card bg-white">
+              <div className="card">
                 <p className="text-xs text-navy-400 uppercase tracking-widest mb-1">Kaution</p>
                 <p className="text-base font-bold text-navy-700">{euro(m.kaution)}</p>
               </div>
             )}
             {m.mietbeginn && (
-              <div className="card bg-white">
+              <div className="card">
                 <p className="text-xs text-navy-400 uppercase tracking-widest mb-1">Mietbeginn</p>
                 <p className="text-sm font-semibold text-navy-700">{datumDE(m.mietbeginn)}</p>
               </div>
             )}
             {m.mietende && (
-              <div className="card bg-white">
+              <div className="card">
                 <p className="text-xs text-navy-400 uppercase tracking-widest mb-1">Mietende</p>
                 <p className="text-sm font-semibold text-navy-700">{datumDE(m.mietende)}</p>
               </div>
@@ -815,7 +815,7 @@ function MieterTab({ immobilie, onSave }) {
               <p className="text-xs uppercase tracking-widest font-semibold" style={{ color: 'var(--text-faint)' }}>Dokumente</p>
               {/* Legacy: altes einzelnes Dokument */}
               {m.dokument && !(m.dokumente?.length > 0) && (
-                <div className="flex items-center gap-2 p-2.5 rounded-xl text-sm" style={{ background: 'var(--bg-green-tint)', border: '1px solid #c0dfd3' }}>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl text-sm" style={{ background: 'var(--bg-green-tint)', border: '1px solid var(--hint-info-border)' }}>
                   <FileText size={14} className="text-brand-500 shrink-0" />
                   <span className="flex-1 truncate font-medium" style={{ color: 'var(--text-primary)' }}>{m.dokument.name}</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'var(--bg-card)', color: 'var(--text-faint)' }}>Mietvertrag</span>
@@ -823,7 +823,7 @@ function MieterTab({ immobilie, onSave }) {
                 </div>
               )}
               {(m.dokumente || []).map((dok, idx) => (
-                <div key={idx} className="flex items-center gap-2 p-2.5 rounded-xl text-sm" style={{ background: 'var(--bg-green-tint)', border: '1px solid #c0dfd3' }}>
+                <div key={idx} className="flex items-center gap-2 p-2.5 rounded-xl text-sm" style={{ background: 'var(--bg-green-tint)', border: '1px solid var(--hint-info-border)' }}>
                   <FileText size={14} className="text-brand-500 shrink-0" />
                   <span className="flex-1 truncate font-medium" style={{ color: 'var(--text-primary)' }}>{dok.name}</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'var(--bg-card)', color: 'var(--text-faint)' }}>{dok.typ}</span>
@@ -969,13 +969,13 @@ function KreditFormular({ initial, onSpeichern, onAbbrechen }) {
 
       <div>
         <label className="label mb-2">Eingabemodus</label>
-        <div className="flex gap-1 p-1 rounded-xl w-fit" style={{ background: '#ede6d8' }}>
+        <div className="flex gap-1 p-1 rounded-xl w-fit" style={{ background: 'var(--bg-warm-tint)' }}>
           <button onClick={() => setForm({ ...form, modus: 'manuell' })}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${form.modus !== 'annuitaet' ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-500'}`}>
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${form.modus !== 'annuitaet' ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-500'}`}>
             Manuell (€)
           </button>
           <button onClick={() => setForm({ ...form, modus: 'annuitaet' })}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${form.modus === 'annuitaet' ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-500'}`}>
+            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${form.modus === 'annuitaet' ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-500'}`}>
             <Calculator size={13} /> Annuitätendarlehen
           </button>
         </div>
@@ -1132,7 +1132,7 @@ function FinanzierungTab({ immobilie, onSave }) {
             {gesamtZinsen > 0 && <div className="flex justify-between"><span className="text-navy-400">Zinsen gesamt</span><span className="text-red-500">− {euro(gesamtZinsen)}</span></div>}
             {gesamtTilgung > 0 && <div className="flex justify-between"><span className="text-navy-400">Tilgung gesamt</span><span className="text-red-500">− {euro(gesamtTilgung)}</span></div>}
             {gesamtHausgeld > 0 && <div className="flex justify-between"><span className="text-navy-400">Hausgeld</span><span className="text-red-500">− {euro(gesamtHausgeld)}</span></div>}
-            <div className="border-t pt-2 flex justify-between font-bold text-base" style={{ borderColor: '#e8dece' }}>
+            <div className="border-t pt-2 flex justify-between font-bold text-base" style={{ borderColor: 'var(--border)' }}>
               <span className="text-navy-700">Netto-Cashflow</span>
               <span className={cashflow >= 0 ? 'text-brand-600' : 'text-red-500'}>{cashflow >= 0 ? '+' : ''}{euro(cashflow)}</span>
             </div>
@@ -1190,13 +1190,13 @@ function FinanzierungTab({ immobilie, onSave }) {
                 {k.tilgungssatz && <div><p className="text-xs text-navy-400">Tilgungssatz</p><p className="font-bold text-navy-700">{k.tilgungssatz} %</p></div>}
                 {z > 0 && <div><p className="text-xs text-navy-400">Zinsen</p><p className="font-bold text-navy-700">{euro(z)}/Mo.</p></div>}
                 {t > 0 && <div><p className="text-xs text-navy-400">Tilgung</p><p className="font-bold text-navy-700">{euro(t)}/Mo.</p></div>}
-                {rsNachSonder !== null && <div className="col-span-2" style={{ background: '#f7f3ed', borderRadius: 8, padding: '8px 10px' }}><p className="text-xs text-navy-400">Aktuelle Restschuld</p><p className="font-bold text-navy-700">{euro(rsNachSonder)}{sonderSumme > 0 && <span className="text-xs text-navy-400 ml-1">(inkl. {euro(sonderSumme)} Sondertilg.)</span>}</p></div>}
+                {rsNachSonder !== null && <div className="col-span-2" style={{ background: 'var(--bg-hover)', borderRadius: 8, padding: '8px 10px' }}><p className="text-xs text-navy-400">Aktuelle Restschuld</p><p className="font-bold text-navy-700">{euro(rsNachSonder)}{sonderSumme > 0 && <span className="text-xs text-navy-400 ml-1">(inkl. {euro(sonderSumme)} Sondertilg.)</span>}</p></div>}
               </div>
 
               <TilgungsplanChart finanzierung={k} />
 
               {/* Sondertilgungen */}
-              <div className="space-y-2 pt-1 border-t" style={{ borderColor: '#e8dece' }}>
+              <div className="space-y-2 pt-1 border-t" style={{ borderColor: 'var(--border)' }}>
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-navy-500 uppercase tracking-widest">Sondertilgungen</p>
                   {!stOffen && (
@@ -1207,7 +1207,7 @@ function FinanzierungTab({ immobilie, onSave }) {
                   )}
                 </div>
                 {stOffen && (
-                  <div className="space-y-3 p-3 rounded-lg" style={{ background: '#f7f3ed' }}>
+                  <div className="space-y-3 p-3 rounded-lg" style={{ background: 'var(--bg-hover)' }}>
                     <div className="grid grid-cols-2 gap-3">
                       <div><label className="label">Datum</label><input className="input" type="date" value={stForm.datum} onChange={e => setStForm({ ...stForm, datum: e.target.value })} /></div>
                       <div><label className="label">Betrag (€)</label><input className="input" type="number" value={stForm.betrag} onChange={e => setStForm({ ...stForm, betrag: e.target.value })} /></div>
@@ -1616,7 +1616,7 @@ function SteuernTab({ immobilie, onSave }) {
         </div>
       ) : (
         <div className="card p-0 overflow-hidden">
-          <div className="px-4 py-2 border-b grid grid-cols-[80px_1fr_auto] gap-3 text-xs text-navy-400 uppercase tracking-widest font-medium" style={{ background: '#f7f3ed', borderColor: '#e8dece' }}>
+          <div className="px-4 py-2 border-b grid grid-cols-[80px_1fr_auto] gap-3 text-xs text-navy-400 uppercase tracking-widest font-medium" style={{ background: 'var(--bg-hover)', borderColor: 'var(--border)' }}>
             <span>Jahr</span>
             <span>Beschreibung</span>
             <span className="text-right">Betrag</span>
@@ -1952,7 +1952,7 @@ function DokumenteTab({ immobilie, onSave }) {
             <label className="label">Datei</label>
             <div
               className="rounded-xl border-2 border-dashed flex flex-col items-center justify-center py-6 cursor-pointer transition-colors hover:border-brand-400"
-              style={{ borderColor: form.datei ? '#2e6b52' : '#d8ccba', background: form.datei ? '#edf7f2' : '#faf8f4' }}
+              style={{ borderColor: form.datei ? '#2e6b52' : 'var(--border)', background: form.datei ? 'var(--hint-info-bg)' : 'var(--bg-hover)' }}
               onClick={() => !hochladen && fileRef.current?.click()}
             >
               {hochladen ? (
@@ -2516,7 +2516,7 @@ function NebenkostenabrechnungTab({ immobilie, onSave }) {
 
           {/* Kostenpositionen */}
           <div className="card p-0 overflow-hidden">
-            <div className="px-4 py-2.5 border-b" style={{ background: '#f7f3ed', borderColor: '#e8dece' }}>
+            <div className="px-4 py-2.5 border-b" style={{ background: 'var(--bg-hover)', borderColor: 'var(--border)' }}>
               <div className="grid grid-cols-[1fr_auto_auto] gap-3 text-[10px] text-navy-400 uppercase tracking-widest font-semibold">
                 <span>Position</span><span className="text-right">Gesamt</span><span className="text-right">Ihr Anteil</span>
               </div>
@@ -2531,7 +2531,7 @@ function NebenkostenabrechnungTab({ immobilie, onSave }) {
                 <p className="text-xs font-semibold text-navy-700 text-right shrink-0">{euro(p.anteil_mieter)}</p>
               </div>
             ))}
-            <div className="px-4 py-3 grid grid-cols-[1fr_auto_auto] gap-3 border-t font-semibold" style={{ background: '#f7f3ed', borderColor: '#d8ccba' }}>
+            <div className="px-4 py-3 grid grid-cols-[1fr_auto_auto] gap-3 border-t font-semibold" style={{ background: 'var(--bg-hover)', borderColor: 'var(--border)' }}>
               <span className="text-sm text-navy-600">Summe umlagefähig</span>
               <span className="text-sm text-navy-700 text-right">{euro(abrechnung.summe_umlagefaehig_gesamt)}</span>
               <span className="text-sm text-navy-700 text-right">{euro(abrechnung.anteil_mieter_gesamt)}</span>
@@ -2540,7 +2540,7 @@ function NebenkostenabrechnungTab({ immobilie, onSave }) {
 
           {/* Nicht umlagefähig */}
           {abrechnung.nicht_umlagefaehige_positionen?.length > 0 && (
-            <div className="rounded-xl px-4 py-3" style={{ background: '#f7f3ed', border: '1px solid #e8dece' }}>
+            <div className="rounded-xl px-4 py-3" style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)' }}>
               <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-widest mb-2">Nicht umlagefähig (trägt Eigentümer)</p>
               {abrechnung.nicht_umlagefaehige_positionen.map((p, i) => (
                 <p key={i} className="text-xs text-navy-500 flex items-start gap-1.5 mb-1">
@@ -2655,8 +2655,8 @@ function SteuercheckTab({ immobilie, onSave }) {
           {/* Ergebnis-Banner */}
           <div className={`rounded-xl px-5 py-4 flex items-center justify-between`}
             style={{
-              background: analyse.ergebnis?.ueberschuss_verlust >= 0 ? '#fdecea' : '#edf7f2',
-              border: `1px solid ${analyse.ergebnis?.ueberschuss_verlust >= 0 ? '#f5b8b8' : '#c5e0d4'}`
+              background: analyse.ergebnis?.ueberschuss_verlust >= 0 ? 'var(--hint-rot-bg)' : 'var(--hint-info-bg)',
+              border: `1px solid ${analyse.ergebnis?.ueberschuss_verlust >= 0 ? 'var(--hint-rot-border)' : 'var(--hint-info-border)'}`
             }}>
             <div>
               <p className="text-xs uppercase tracking-wide font-semibold mb-0.5"
@@ -2711,7 +2711,7 @@ function SteuercheckTab({ immobilie, onSave }) {
                 <Check size={13} /> Sofort absetzbar (Erhaltungsaufwand)
               </p>
               {analyse.instandhaltung_sofort.map((m, i) => (
-                <div key={i} className="flex items-start justify-between gap-3 rounded-lg px-3 py-2" style={{ background: '#edf7f2' }}>
+                <div key={i} className="flex items-start justify-between gap-3 rounded-lg px-3 py-2" style={{ background: 'var(--hint-info-bg)' }}>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-navy-800">{m.beschreibung}</p>
                     <p className="text-xs text-navy-400">{m.begruendung}</p>
@@ -2800,13 +2800,13 @@ function ImmobilieDetail({ immobilie, onSave, onZurueck, onLoeschen, userEmail }
       </div>
 
       <div className="space-y-2">
-        <div className="rounded-xl p-1" style={{ background: '#ede6d8' }}>
+        <div className="rounded-xl p-1" style={{ background: 'var(--bg-warm-tint)' }}>
           <div className="flex gap-0.5">
             {sichtbareTabs.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => setAktiverTab(id)}
                 title={label}
                 className={`flex items-center justify-center rounded-lg transition-all flex-1 py-2.5
-                  ${aktiverTab === id ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-400 hover:text-navy-600 hover:bg-white/50'}`}>
+                  ${aktiverTab === id ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-400 hover:text-navy-600'}`}>
                 <Icon size={16} />
               </button>
             ))}

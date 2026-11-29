@@ -76,7 +76,7 @@ export default function EmpfehlungSeite({ user }) {
               <button
                 onClick={linkKopieren}
                 className="shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
-                style={kopiert ? { background: '#edf7f2', color: '#2e6b52' } : { background: '#2e6b52', color: '#fff' }}
+                style={kopiert ? { background: 'var(--hint-info-bg)', color: '#2e6b52' } : { background: '#2e6b52', color: '#fff' }}
               >
                 {kopiert ? <><Check size={13} /> Kopiert!</> : <><Copy size={13} /> Kopieren</>}
               </button>
@@ -107,7 +107,7 @@ export default function EmpfehlungSeite({ user }) {
           <p className="text-[10px] text-navy-400 uppercase tracking-wide mt-0.5">Ausstehend</p>
         </div>
         <div className="card text-center p-3">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center mx-auto mb-2" style={{ background: '#edf7f2' }}>
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center mx-auto mb-2" style={{ background: 'var(--hint-info-bg)' }}>
             <CheckCircle size={16} className="text-brand-500" />
           </div>
           <p className="text-lg font-bold text-navy-800">{euro(ausbezahltSumme)}</p>
@@ -124,7 +124,7 @@ export default function EmpfehlungSeite({ user }) {
 
         {referrals.length === 0 ? (
           <div className="text-center py-8">
-            <div className="w-12 h-12 rounded-xl mx-auto mb-3 flex items-center justify-center" style={{ background: '#f0eeff' }}>
+            <div className="w-12 h-12 rounded-xl mx-auto mb-3 flex items-center justify-center" style={{ background: 'var(--bg-purple-tint)' }}>
               <Users size={22} style={{ color: '#5b4fa8' }} />
             </div>
             <p className="text-sm text-navy-500 font-medium">Noch keine Empfehlungen</p>
@@ -136,7 +136,7 @@ export default function EmpfehlungSeite({ user }) {
               const cfg = STATUS_CONFIG[r.status] || STATUS_CONFIG.ausstehend
               const datum = new Date(r.created_at).toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })
               return (
-                <div key={r.id} className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5" style={{ background: '#faf8f4', borderColor: '#e8dece' }}>
+                <div key={r.id} className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5" style={{ background: 'var(--bg-hover)', borderColor: 'var(--border)' }}>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-navy-800 truncate">{r.referred_email}</p>
                     <div className="flex items-center gap-2 mt-0.5">

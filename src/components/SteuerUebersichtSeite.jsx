@@ -265,7 +265,7 @@ function KiSteuercheckBox({ immobilie, filterJahr, setImmobilien }) {
               <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-widest mb-2">Werbungskosten detail</p>
               <div className="space-y-1.5">
                 {analyse.werbungskosten.map((w, i) => (
-                  <div key={i} className="flex items-start justify-between gap-3 rounded-lg px-3 py-2" style={{ background: '#f7f3ed' }}>
+                  <div key={i} className="flex items-start justify-between gap-3 rounded-lg px-3 py-2" style={{ background: 'var(--bg-page)' }}>
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-navy-700">{w.kategorie}</p>
                       <p className="text-[10px] text-navy-400 mt-0.5">{w.erklaerung}</p>
@@ -509,14 +509,14 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
 
             <div>
               <label className="label">Zeitraum</label>
-              <div className="flex gap-1 p-1 rounded-lg w-fit mb-3" style={{ background: '#ede6d8' }}>
+              <div className="flex gap-1 p-1 rounded-lg w-fit mb-3" style={{ background: 'var(--bg-warm-tint)' }}>
                 <button
                   onClick={() => setFilterModus('jahr')}
-                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${filterModus === 'jahr' ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${filterModus === 'jahr' ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
                 >Nach Steuerjahr</button>
                 <button
                   onClick={() => setFilterModus('zeitraum')}
-                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${filterModus === 'zeitraum' ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${filterModus === 'zeitraum' ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
                 >Eigener Zeitraum</button>
               </div>
 
@@ -587,7 +587,7 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600">Anlage V · Zeile 40</span>
                   </div>
                   <div className="card p-0 overflow-hidden">
-                    <div className="px-4 py-2.5 border-b" style={{ background: '#f7f3ed', borderColor: '#e8dece' }}>
+                    <div className="px-4 py-2.5 border-b" style={{ background: 'var(--bg-page)', borderColor: 'var(--border)' }}>
                       <div className="grid grid-cols-[90px_1fr_auto] gap-3 text-[10px] text-navy-400 uppercase tracking-widest font-semibold">
                         <span>Datum</span><span>Maßnahme</span><span className="text-right">Betrag</span>
                       </div>
@@ -616,7 +616,7 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
                         <span className="text-sm font-semibold text-navy-700 text-right pt-0.5">{m.betrag ? euro(m.betrag) : '—'}</span>
                       </div>
                     ))}
-                    <div className="px-4 py-3 grid grid-cols-[90px_1fr_auto] gap-3 border-t" style={{ background: '#f7f3ed', borderColor: '#d8ccba' }}>
+                    <div className="px-4 py-3 grid grid-cols-[90px_1fr_auto] gap-3 border-t" style={{ background: 'var(--bg-page)', borderColor: 'var(--border)' }}>
                       <span />
                       <span className="text-sm font-semibold text-navy-600">Summe Zeile 40</span>
                       <span className="text-sm font-bold text-navy-700 text-right">{euro(summeInstandhaltung)}</span>
@@ -636,7 +636,7 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Anlage V · Zeile 14</span>
                   </div>
                   <div className="card p-0 overflow-hidden">
-                    <div className="px-4 py-2.5 border-b" style={{ background: '#f7f3ed', borderColor: '#e8dece' }}>
+                    <div className="px-4 py-2.5 border-b" style={{ background: 'var(--bg-page)', borderColor: 'var(--border)' }}>
                       <div className="grid grid-cols-[80px_1fr_auto] gap-3 text-[10px] text-navy-400 uppercase tracking-widest font-semibold">
                         <span>Jahr</span><span>Bezeichnung</span><span className="text-right">Betrag</span>
                       </div>
@@ -664,7 +664,7 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
                         <span className="text-sm font-semibold text-navy-700 text-right">{euro(s.betrag)}</span>
                       </div>
                     ))}
-                    <div className="px-4 py-3 grid grid-cols-[80px_1fr_auto] gap-3 border-t" style={{ background: '#f7f3ed', borderColor: '#d8ccba' }}>
+                    <div className="px-4 py-3 grid grid-cols-[80px_1fr_auto] gap-3 border-t" style={{ background: 'var(--bg-page)', borderColor: 'var(--border)' }}>
                       <span />
                       <span className="text-sm font-semibold text-navy-600">Summe Zeile 14</span>
                       <span className="text-sm font-bold text-navy-700 text-right">{euro(summeSteuern)}</span>
@@ -681,10 +681,10 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
                       <span className="w-2 h-2 rounded-full inline-block" style={{ background: '#1a7ea8' }} />
                       <p className="text-xs font-semibold text-navy-600 uppercase tracking-widest">Fahrtkosten zur Immobilie</p>
                     </div>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border" style={{ background: '#e8f5fc', color: '#1a7ea8', borderColor: '#b8dff0' }}>Anlage V · Zeile 31</span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border" style={{ background: 'var(--bg-blue-tint)', color: '#1a7ea8', borderColor: 'var(--hint-info-border)' }}>Anlage V · Zeile 31</span>
                   </div>
                   <div className="card p-0 overflow-hidden">
-                    <div className="px-4 py-2.5 border-b" style={{ background: '#f7f3ed', borderColor: '#e8dece' }}>
+                    <div className="px-4 py-2.5 border-b" style={{ background: 'var(--bg-page)', borderColor: 'var(--border)' }}>
                       <div className="grid grid-cols-[90px_1fr_60px_auto] gap-3 text-[10px] text-navy-400 uppercase tracking-widest font-semibold">
                         <span>Datum</span><span>Anlass</span><span className="text-right">km</span><span className="text-right">Absetzbar</span>
                       </div>
@@ -706,7 +706,7 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
                         </div>
                       )
                     })}
-                    <div className="px-4 py-3 grid grid-cols-[90px_1fr_60px_auto] gap-3 border-t" style={{ background: '#f7f3ed', borderColor: '#d8ccba' }}>
+                    <div className="px-4 py-3 grid grid-cols-[90px_1fr_60px_auto] gap-3 border-t" style={{ background: 'var(--bg-page)', borderColor: 'var(--border)' }}>
                       <span /><span className="text-sm font-semibold text-navy-600">Summe Zeile 31</span>
                       <span className="text-xs text-navy-500 text-right font-medium">
                         {gefilterteFahrten.reduce((s, f) => s + (Number(f.km) || 0) * 2 * (Number(f.anzahl) || 1), 0)} km
@@ -718,7 +718,7 @@ export default function SteuerUebersichtSeite({ immobilien = [], setImmobilien }
               )}
 
               {/* Download-Box */}
-              <div className="card space-y-4" style={{ borderColor: '#d8ccba' }}>
+              <div className="card space-y-4" style={{ borderColor: 'var(--border)' }}>
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="font-serif text-base font-semibold text-navy-700 mb-1">Steuerunterlagen herunterladen</h3>

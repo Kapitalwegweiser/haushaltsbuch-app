@@ -39,7 +39,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         </p>
       ))}
       {payload.length === 2 && (
-        <p className="text-brand-600 font-semibold mt-1 border-t pt-1 flex justify-between gap-4" style={{ borderColor: '#e8dece' }}>
+        <p className="text-brand-600 font-semibold mt-1 border-t pt-1 flex justify-between gap-4" style={{ borderColor: 'var(--border)' }}>
           <span>Zinsgewinn:</span>
           <span>{euro(payload[1].value - payload[0].value)}</span>
         </p>
@@ -117,7 +117,7 @@ export default function Wachstumsprognose({ einnahmen, fixkosten }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-navy-600" style={{ background: '#f7f3ed' }}>
+        <div className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-navy-600" style={{ background: 'var(--bg-page)' }}>
           <Info size={14} className="shrink-0 text-navy-400" />
           Angenommene Rendite: <span className="font-semibold">7% p.a.</span> — historischer Durchschnitt des <span className="font-semibold">FTSE All-World</span>
         </div>
@@ -183,7 +183,7 @@ export default function Wachstumsprognose({ einnahmen, fixkosten }) {
       </div>
 
       {/* Disclaimer */}
-      <div className="rounded-xl border p-4 text-xs text-navy-500 leading-relaxed" style={{ background: '#faf8f4', borderColor: '#e8dece' }}>
+      <div className="rounded-xl border p-4 text-xs text-navy-500 leading-relaxed" style={{ background: 'var(--bg-hover)', borderColor: 'var(--border)' }}>
         <span className="font-semibold text-navy-600">Hinweis:</span> Diese Prognose dient ausschließlich zur Veranschaulichung des Zinseszins-Effekts und stellt keine Anlageberatung dar. Die angenommenen 7% p.a. basieren auf historischen Durchschnittsrenditen des FTSE All-World Index. Vergangene Renditen sind keine Garantie für zukünftige Ergebnisse. Bitte konsultiere einen unabhängigen Finanzberater für persönliche Anlageentscheidungen.
       </div>
     </div>

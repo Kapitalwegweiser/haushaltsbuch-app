@@ -24,16 +24,16 @@ async function analysierePolice(pfad) {
 }
 
 const KATEGORIEN = [
-  { id: 'kranken',      label: 'Krankenversicherung',    gruppe: 'Personenversicherungen', icon: Heart,    farbe: '#2e6b52', bg: '#edf7f2' },
-  { id: 'bu',           label: 'Berufsunfähigkeit',       gruppe: 'Personenversicherungen', icon: Shield,   farbe: '#2e6b52', bg: '#edf7f2' },
-  { id: 'leben',        label: 'Lebensversicherung',      gruppe: 'Personenversicherungen', icon: Heart,    farbe: '#2e6b52', bg: '#edf7f2' },
-  { id: 'unfall',       label: 'Unfallversicherung',      gruppe: 'Personenversicherungen', icon: Shield,   farbe: '#2e6b52', bg: '#edf7f2' },
-  { id: 'haftpflicht',  label: 'Haftpflichtversicherung', gruppe: 'Sachversicherungen',     icon: Umbrella, farbe: '#6b5c4d', bg: '#ede6d8' },
-  { id: 'hausrat',      label: 'Hausratversicherung',     gruppe: 'Sachversicherungen',     icon: Home,     farbe: '#6b5c4d', bg: '#ede6d8' },
-  { id: 'kfz',          label: 'Kfz-Versicherung',        gruppe: 'Sachversicherungen',     icon: Car,      farbe: '#6b5c4d', bg: '#ede6d8' },
-  { id: 'gebaude',      label: 'Gebäudeversicherung',     gruppe: 'Sachversicherungen',     icon: Home,     farbe: '#6b5c4d', bg: '#ede6d8' },
-  { id: 'rechtsschutz', label: 'Rechtsschutzversicherung',gruppe: 'Sachversicherungen',     icon: FileText, farbe: '#6b5c4d', bg: '#ede6d8' },
-  { id: 'sonstiges',    label: 'Sonstiges',               gruppe: 'Sonstige',              icon: Shield,   farbe: '#888',    bg: '#f0ece6' },
+  { id: 'kranken',      label: 'Krankenversicherung',    gruppe: 'Personenversicherungen', icon: Heart,    farbe: '#2e6b52', bg: 'var(--bg-green-tint)' },
+  { id: 'bu',           label: 'Berufsunfähigkeit',       gruppe: 'Personenversicherungen', icon: Shield,   farbe: '#2e6b52', bg: 'var(--bg-green-tint)' },
+  { id: 'leben',        label: 'Lebensversicherung',      gruppe: 'Personenversicherungen', icon: Heart,    farbe: '#2e6b52', bg: 'var(--bg-green-tint)' },
+  { id: 'unfall',       label: 'Unfallversicherung',      gruppe: 'Personenversicherungen', icon: Shield,   farbe: '#2e6b52', bg: 'var(--bg-green-tint)' },
+  { id: 'haftpflicht',  label: 'Haftpflichtversicherung', gruppe: 'Sachversicherungen',     icon: Umbrella, farbe: 'var(--text-muted)', bg: 'var(--bg-warm-tint)' },
+  { id: 'hausrat',      label: 'Hausratversicherung',     gruppe: 'Sachversicherungen',     icon: Home,     farbe: 'var(--text-muted)', bg: 'var(--bg-warm-tint)' },
+  { id: 'kfz',          label: 'Kfz-Versicherung',        gruppe: 'Sachversicherungen',     icon: Car,      farbe: 'var(--text-muted)', bg: 'var(--bg-warm-tint)' },
+  { id: 'gebaude',      label: 'Gebäudeversicherung',     gruppe: 'Sachversicherungen',     icon: Home,     farbe: 'var(--text-muted)', bg: 'var(--bg-warm-tint)' },
+  { id: 'rechtsschutz', label: 'Rechtsschutzversicherung',gruppe: 'Sachversicherungen',     icon: FileText, farbe: 'var(--text-muted)', bg: 'var(--bg-warm-tint)' },
+  { id: 'sonstiges',    label: 'Sonstiges',               gruppe: 'Sonstige',               icon: Shield,   farbe: 'var(--text-faint)', bg: 'var(--bg-hover)' },
 ]
 
 const GRUPPEN = ['Personenversicherungen', 'Sachversicherungen', 'Sonstige']
@@ -176,9 +176,9 @@ function ermittleHinweise(versicherungen, monatlichesEinkommen) {
 }
 
 const HINWEIS_STYLE = {
-  rot:  { bg: '#fdecea', border: '#f5b8b8', icon: AlertTriangle, farbe: '#7a1e1e', label: 'Handeln' },
-  gelb: { bg: '#fff8e6', border: '#f5dfa0', icon: AlertTriangle, farbe: '#7a5000', label: 'Prüfen'  },
-  info: { bg: '#edf7f2', border: '#c5e0d4', icon: Info,          farbe: '#2e6b52', label: 'Hinweis' },
+  rot:  { bg: 'var(--hint-rot-bg)',  border: 'var(--hint-rot-border)',  icon: AlertTriangle, farbe: 'var(--hint-rot-text)',  label: 'Handeln' },
+  gelb: { bg: 'var(--hint-gelb-bg)', border: 'var(--hint-gelb-border)', icon: AlertTriangle, farbe: 'var(--hint-gelb-text)', label: 'Prüfen'  },
+  info: { bg: 'var(--hint-info-bg)', border: 'var(--hint-info-border)', icon: Info,          farbe: 'var(--hint-info-text)', label: 'Hinweis' },
 }
 
 const LEER = {
@@ -283,15 +283,15 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
 
       {/* KPIs */}
       <div className="flex flex-col gap-3">
-        <div className="card text-center" style={{ background: '#f7f3ed' }}>
+        <div className="card text-center">
           <p className="text-xs text-navy-400 uppercase tracking-widest mb-2">Versicherungen</p>
           <p className="text-2xl font-semibold text-navy-800">{versicherungen.length}</p>
         </div>
-        <div className="card text-center" style={{ background: '#edf7f2', borderLeft: '4px solid #2e6b52', borderRadius: '12px' }}>
+        <div className="card text-center" style={{ background: 'var(--bg-green-tint)', borderLeft: '4px solid #2e6b52', borderRadius: '12px' }}>
           <p className="text-xs text-navy-400 uppercase tracking-widest mb-2">Monatlich</p>
           <p className="text-2xl font-semibold text-navy-800">{gesamtMonat.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</p>
         </div>
-        <div className="card text-center" style={{ background: '#f7f3ed' }}>
+        <div className="card text-center">
           <p className="text-xs text-navy-400 uppercase tracking-widest mb-2">Jährlich</p>
           <p className="text-2xl font-semibold text-navy-800">{gesamtJahr.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</p>
         </div>
@@ -309,7 +309,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
               <span className="font-semibold text-navy-700 text-sm">
                 Optimierungshinweise
               </span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: '#fff8e6', color: '#7a5000' }}>
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: 'var(--hint-gelb-bg)', color: 'var(--hint-gelb-text)' }}>
                 {hinweise.length}
               </span>
             </div>
@@ -328,7 +328,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                       <div className="flex items-center gap-2 mb-0.5">
                         <p className="text-sm font-semibold" style={{ color: s.farbe }}>{h.titel}</p>
                         <span className="text-xs px-2 py-0.5 rounded-full font-medium"
-                          style={{ background: 'rgba(255,255,255,0.6)', color: s.farbe }}>
+                          style={{ background: 'var(--bg-hover)', color: s.farbe }}>
                           {s.label}
                         </span>
                       </div>
@@ -390,7 +390,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                     </button>
 
                     {offen && (
-                      <div className="border-t px-5 py-4 space-y-3" style={{ borderColor: '#e8dece', background: '#faf8f4' }}>
+                      <div className="border-t px-5 py-4 space-y-3" style={{ borderColor: 'var(--border)', background: 'var(--bg-hover)' }}>
                         <div className="text-sm">
                           <p className="text-xs text-navy-400 uppercase tracking-wide mb-0.5">Beitrag</p>
                           <p className="text-navy-700 font-medium">{parseFloat(v.beitrag || 0).toLocaleString('de-DE')} € / {v.intervall}</p>
@@ -400,7 +400,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                         <div>
                           <p className="text-xs text-navy-400 uppercase tracking-wide mb-1.5">Police / Dokument</p>
                           {v.police ? (
-                            <div className="flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: '#edf7f2', border: '1px solid #c5e0d4' }}>
+                            <div className="flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: 'var(--hint-info-bg)', border: '1px solid var(--hint-info-border)' }}>
                               <FileText size={14} style={{ color: '#2e6b52' }} />
                               <span className="text-sm text-navy-700 flex-1 truncate">{v.police.name}</span>
                               <button onClick={() => oeffneDatei(v.police.pfad)}
@@ -486,9 +486,9 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                         onClick={() => setForm(f => ({ ...f, deckungsart: d.id }))}
                         className="py-2 rounded-xl text-sm font-medium transition-all border"
                         style={{
-                          background: form.deckungsart === d.id ? '#2e6b52' : '#fff',
-                          color: form.deckungsart === d.id ? '#fff' : '#5a4a3a',
-                          borderColor: form.deckungsart === d.id ? '#2e6b52' : '#d8ccb8',
+                          background: form.deckungsart === d.id ? '#2e6b52' : 'var(--bg-input)',
+                          color: form.deckungsart === d.id ? '#fff' : 'var(--text-body)',
+                          borderColor: form.deckungsart === d.id ? '#2e6b52' : 'var(--border)',
                         }}>
                         {d.label}
                       </button>
@@ -513,9 +513,9 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                         onClick={() => setForm(f => ({ ...f, krankenArt: d.id }))}
                         className="py-2 rounded-xl text-sm font-medium transition-all border"
                         style={{
-                          background: form.krankenArt === d.id ? '#2e6b52' : '#fff',
-                          color: form.krankenArt === d.id ? '#fff' : '#5a4a3a',
-                          borderColor: form.krankenArt === d.id ? '#2e6b52' : '#d8ccb8',
+                          background: form.krankenArt === d.id ? '#2e6b52' : 'var(--bg-input)',
+                          color: form.krankenArt === d.id ? '#fff' : 'var(--text-body)',
+                          borderColor: form.krankenArt === d.id ? '#2e6b52' : 'var(--border)',
                         }}>
                         {d.label}
                       </button>
@@ -551,7 +551,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
 
               {/* Monatliche Belastung Vorschau */}
               {form.beitrag && (
-                <div className="rounded-xl px-4 py-3 flex items-center justify-between" style={{ background: '#edf7f2' }}>
+                <div className="rounded-xl px-4 py-3 flex items-center justify-between" style={{ background: 'var(--hint-info-bg)' }}>
                   <span className="text-sm text-navy-600">Monatliche Belastung</span>
                   <span className="text-sm font-semibold" style={{ color: '#2e6b52' }}>
                     {monatsbeitrag(form).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €
@@ -564,7 +564,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                 <label className="label">Police hochladen <span className="text-navy-400 font-normal">(PDF, optional)</span></label>
                 {form.police ? (
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 rounded-xl px-3 py-2.5" style={{ background: '#edf7f2', border: '1px solid #c5e0d4' }}>
+                    <div className="flex items-center gap-2 rounded-xl px-3 py-2.5" style={{ background: 'var(--hint-info-bg)', border: '1px solid var(--hint-info-border)' }}>
                       <FileText size={15} style={{ color: '#2e6b52' }} />
                       <span className="text-sm text-navy-700 flex-1 truncate">{form.police.name}</span>
                       <button type="button" onClick={policeEntfernen} className="text-navy-400 hover:text-red-500">
@@ -575,7 +575,7 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                 ) : (
                   <div
                     className="rounded-xl flex flex-col items-center justify-center gap-2 py-6 cursor-pointer transition-colors"
-                    style={{ border: `2px dashed ${dragOver ? '#2e6b52' : '#d8ccb8'}`, background: dragOver ? '#edf7f2' : '#faf8f4' }}
+                    style={{ border: `2px dashed ${dragOver ? '#2e6b52' : 'var(--border)'}`, background: dragOver ? 'var(--hint-info-bg)' : 'var(--bg-hover)' }}
                     onClick={() => !hochladen && fileRef.current.click()}
                     onDragOver={e => { e.preventDefault(); setDragOver(true) }}
                     onDragLeave={() => setDragOver(false)}

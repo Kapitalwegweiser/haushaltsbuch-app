@@ -28,7 +28,7 @@ import { useInaktivitaetsLogout } from './hooks/useInaktivitaetsLogout'
 
 function LadeScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: '#f7f3ed' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg-page)' }}>
       <div className="text-center">
         <Loader2 size={40} className="text-brand-500 animate-spin mx-auto mb-4" />
         <p className="text-navy-400 text-sm">Daten werden geladen...</p>
@@ -214,11 +214,11 @@ function AppInner() {
         return <TrackerSeite items={abos} setItems={setAbos} titel="Abos" ueberschrift="Meine Abos"
           anbieterLabel="Kategorie" kategorienOptionen={[...ABO_KATEGORIEN]}
           leerTitel="Noch keine Abos" leerText="Füge dein erstes Abo hinzu."
-          farbe="#5b4fa8" bg="#f0eeff" icon={Tv} />
+          farbe="#5b4fa8" bg="var(--bg-purple-tint)" icon={Tv} />
       case 'vereine':
         return <TrackerSeite items={vereine} setItems={setVereine} titel="Vereine" ueberschrift="Meine Vereine"
           anbieterLabel="Verein" leerTitel="Noch keine Vereine" leerText="Füge deinen ersten Verein hinzu."
-          farbe="#1a7ea8" bg="#e8f5fc" icon={Users} />
+          farbe="#1a7ea8" bg="var(--bg-blue-tint)" icon={Users} />
       case 'empfehlungen':
         return <EmpfehlungSeite user={user} />
       case 'profil':

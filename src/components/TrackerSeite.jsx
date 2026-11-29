@@ -59,7 +59,7 @@ export default function TrackerSeite({
 
       {/* KPIs */}
       <div className="flex flex-col gap-3">
-        <div className="card text-center" style={{ background: '#f7f3ed' }}>
+        <div className="card text-center">
           <p className="text-xs text-navy-400 uppercase tracking-widest mb-2">{titel}</p>
           <p className="text-2xl font-semibold text-navy-800">{items.length}</p>
         </div>
@@ -67,7 +67,7 @@ export default function TrackerSeite({
           <p className="text-xs text-navy-400 uppercase tracking-widest mb-2">Monatlich</p>
           <p className="text-2xl font-semibold text-navy-800">{gesamtMonat.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</p>
         </div>
-        <div className="card text-center" style={{ background: '#f7f3ed' }}>
+        <div className="card text-center">
           <p className="text-xs text-navy-400 uppercase tracking-widest mb-2">Jährlich</p>
           <p className="text-2xl font-semibold text-navy-800">{gesamtJahr.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</p>
         </div>
@@ -110,7 +110,7 @@ export default function TrackerSeite({
                 </button>
 
                 {offen && (
-                  <div className="border-t px-5 py-4 space-y-3" style={{ borderColor: '#e8dece', background: '#faf8f4' }}>
+                  <div className="border-t px-5 py-4 space-y-3" style={{ borderColor: 'var(--border)', background: 'var(--bg-hover)' }}>
                     <div className="text-sm">
                       <p className="text-xs text-navy-400 uppercase tracking-wide mb-0.5">Beitrag</p>
                       <p className="text-navy-700 font-medium">{parseFloat(v.beitrag || 0).toLocaleString('de-DE')} € / {v.intervall}</p>

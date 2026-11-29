@@ -50,7 +50,7 @@ export default function LoginSeite() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: '#f7f3ed' }}>
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'var(--bg-page)' }}>
       <div className="w-full max-w-sm">
 
         {/* Logo */}
@@ -114,7 +114,7 @@ export default function LoginSeite() {
             <>
               <h2 className="text-xl font-bold text-navy-800 mb-1">Konto erstellen</h2>
               {refCode ? (
-                <div className="flex items-center gap-2 rounded-lg px-3 py-2 mb-4 text-sm" style={{ background: '#edf7f2', borderLeft: '3px solid #2e6b52' }}>
+                <div className="flex items-center gap-2 rounded-lg px-3 py-2 mb-4 text-sm" style={{ background: 'var(--hint-info-bg)', borderLeft: '3px solid #2e6b52' }}>
                   <CheckCircle size={15} style={{ color: '#2e6b52', flexShrink: 0 }} />
                   <p className="text-navy-700"><strong>Du wurdest eingeladen!</strong> Du erhältst 10% Rabatt auf dein erstes Coaching-Paket.</p>
                 </div>
@@ -192,7 +192,7 @@ export default function LoginSeite() {
           {/* ── Bestätigung ── */}
           {modus === 'bestaetigung' && (
             <div className="text-center py-4">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 border" style={{ background: '#edf7f2', borderColor: '#a8d5be' }}>
+              <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 border" style={{ background: 'var(--hint-info-bg)', borderColor: 'var(--hint-info-border)' }}>
                 <CheckCircle size={28} style={{ color: '#2e6b52' }} />
               </div>
               <h2 className="text-xl font-bold text-navy-800 mb-2">Fast geschafft!</h2>
@@ -200,7 +200,7 @@ export default function LoginSeite() {
                 Wir haben dir eine E-Mail an <span className="font-semibold text-navy-700">{email}</span> geschickt.
                 Bitte klicke auf den Bestätigungslink — danach kannst du dich einloggen.
               </p>
-              <div className="rounded-xl p-4 text-left text-sm mb-4" style={{ background: '#f7f3ed', borderLeft: '4px solid #2e6b52' }}>
+              <div className="rounded-xl p-4 text-left text-sm mb-4" style={{ background: 'var(--bg-page)', borderLeft: '4px solid #2e6b52' }}>
                 <p className="text-navy-600 font-semibold mb-1">Kein E-Mail erhalten?</p>
                 <p className="text-navy-400">Schau bitte auch in deinem Spam-Ordner nach. Die E-Mail kommt von <span className="font-medium">Kapitalwegweiser</span>.</p>
               </div>

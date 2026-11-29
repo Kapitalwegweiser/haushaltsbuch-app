@@ -120,16 +120,16 @@ export default function EinnahmenSeite({ einnahmen, setEinnahmen }) {
 
           {/* Typ-Umschalter */}
           {!bearbeitungId && (
-            <div className="flex gap-1 p-1 rounded-lg w-fit mb-4" style={{ background: '#ede6d8' }}>
+            <div className="flex gap-1 p-1 rounded-lg w-fit mb-4" style={{ background: 'var(--bg-warm-tint)' }}>
               <button
                 onClick={() => wechselTyp('regulaer')}
-                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${formular.typ === 'regulaer' ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${formular.typ === 'regulaer' ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
               >
                 <RefreshCw size={13} className="inline mr-1.5" />Regelmäßig
               </button>
               <button
                 onClick={() => wechselTyp('sondereinnahme')}
-                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${formular.typ === 'sondereinnahme' ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${formular.typ === 'sondereinnahme' ? 'bg-[var(--bg-input)] text-navy-700 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
               >
                 <Star size={13} className="inline mr-1.5" />Sondereinnahme
               </button>
@@ -187,7 +187,7 @@ export default function EinnahmenSeite({ einnahmen, setEinnahmen }) {
           </div>
 
           {formular.typ === 'regulaer' && formular.betrag && !isNaN(formular.betrag) && +formular.betrag > 0 && (
-            <p className="text-xs text-navy-500 mt-3 rounded-lg px-3 py-2 inline-block" style={{ background: '#f7f3ed' }}>
+            <p className="text-xs text-navy-500 mt-3 rounded-lg px-3 py-2 inline-block" style={{ background: 'var(--bg-hover)' }}>
               ≈ {euro(monatlicherBetrag(+formular.betrag, formular.intervall))} / Monat
             </p>
           )}
@@ -213,7 +213,7 @@ export default function EinnahmenSeite({ einnahmen, setEinnahmen }) {
       {/* Regelmäßige Einnahmen */}
       {regulaer.length > 0 && (
         <div className="card p-0 overflow-hidden">
-          <div className="px-4 py-3 border-b flex items-center gap-2" style={{ background: '#f7f3ed', borderColor: '#e8dece' }}>
+          <div className="px-4 py-3 border-b flex items-center gap-2" style={{ background: 'var(--bg-hover)', borderColor: 'var(--border)' }}>
             <RefreshCw size={14} className="text-brand-500" />
             <span className="text-sm font-semibold text-navy-700">Regelmäßige Einnahmen</span>
             <span className="ml-auto text-sm font-bold text-brand-600">{euro(gesamtMonatlich)}/Mo.</span>
@@ -227,7 +227,7 @@ export default function EinnahmenSeite({ einnahmen, setEinnahmen }) {
                   </td>
                   <td className="px-4 py-3 text-right text-navy-700 font-semibold">{euro(e.betrag)}</td>
                   <td className="px-4 py-3 hidden sm:table-cell">
-                    <span className="text-xs px-2 py-0.5 rounded-full border" style={{ background: '#edf7f2', color: '#2e6b52', borderColor: '#c0dfd3' }}>
+                    <span className="text-xs px-2 py-0.5 rounded-full border" style={{ background: 'var(--hint-info-bg)', color: 'var(--hint-info-text)', borderColor: 'var(--hint-info-border)' }}>
                       {INTERVALL_OPTIONEN.find(o => o.wert === e.intervall)?.label}
                     </span>
                   </td>

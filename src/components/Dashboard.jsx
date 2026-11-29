@@ -64,18 +64,18 @@ function ImmobilienUebersicht({ immobilien }) {
 
       {/* Gesamt-Cashflow immer sichtbar */}
       <div className="mt-3 grid grid-cols-3 gap-3">
-        <div className="rounded-xl p-3 text-center" style={{ background: '#edf7f2' }}>
+        <div className="rounded-xl p-3 text-center" style={{ background: 'var(--hint-info-bg)' }}>
           <p className="text-xs text-navy-400 mb-1">Mieteinnahmen</p>
           <p className="text-base font-bold text-brand-600">{euro(gesamt.kaltmiete)}</p>
           <p className="text-xs text-navy-400">/ Mo.</p>
         </div>
-        <div className="rounded-xl p-3 text-center" style={{ background: '#ede6d8' }}>
+        <div className="rounded-xl p-3 text-center" style={{ background: 'var(--bg-warm-tint)' }}>
           <p className="text-xs text-navy-400 mb-1">Kreditbelastung</p>
           <p className="text-base font-bold text-navy-700">{euro(gesamt.belastung)}</p>
           <p className="text-xs text-navy-400">/ Mo.</p>
         </div>
         <div className={`rounded-xl p-3 text-center ${gesamt.cashflow >= 0 ? '' : 'bg-red-50'}`}
-          style={gesamt.cashflow >= 0 ? { background: '#f0eeff' } : {}}>
+          style={gesamt.cashflow >= 0 ? { background: 'var(--bg-purple-tint)' } : {}}>
           <p className="text-xs text-navy-400 mb-1">Gesamt-Cashflow</p>
           <p className={`text-base font-bold ${gesamt.cashflow >= 0 ? 'text-purple-700' : 'text-red-600'}`}>
             {gesamt.cashflow >= 0 ? '+' : ''}{euro(gesamt.cashflow)}
@@ -101,7 +101,7 @@ function ImmobilienUebersicht({ immobilien }) {
           </div>
           {kennzahlen.map(({ immo, kaltmiete, belastung, cashflow }) => (
             <div key={immo.id} className="grid grid-cols-4 gap-2 px-1 py-2 rounded-lg text-sm border"
-              style={{ borderColor: '#f0e8dc', background: '#faf8f4' }}>
+              style={{ borderColor: 'var(--border)', background: 'var(--bg-hover)' }}>
               <span className="font-medium text-navy-700 truncate">{immo.name || 'Objekt'}</span>
               <span className="text-right text-brand-600 font-semibold">{euro(kaltmiete)}</span>
               <span className="text-right text-navy-600">{euro(belastung)}</span>
@@ -170,7 +170,7 @@ function AusgabenListe({ fixkosten, abos = [], vereine = [] }) {
               <span className="text-navy-700 font-medium truncate max-w-[55%]">{name}</span>
               <span className="text-navy-500 shrink-0 ml-2">{euro(value)} · {pct.toFixed(0)}%</span>
             </div>
-            <div className="w-full rounded-full h-2" style={{ background: '#e8dece' }}>
+            <div className="w-full rounded-full h-2" style={{ background: 'var(--border)' }}>
               <div className="h-2 rounded-full transition-all duration-500"
                 style={{ width: `${pct}%`, background: FARBEN[i % FARBEN.length] }} />
             </div>
@@ -228,7 +228,7 @@ function JahresKostenKalender({ fixkosten }) {
             <div
               key={monat}
               className={`rounded-xl border px-4 py-3 ${dieserMonat ? 'bg-red-50 border-red-200' : bald ? 'bg-amber-50 border-amber-200' : 'border-navy-100'}`}
-              style={!dieserMonat && !bald ? { background: '#faf8f4' } : {}}
+              style={!dieserMonat && !bald ? { background: 'var(--bg-hover)' } : {}}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -291,7 +291,7 @@ export default function Dashboard({ fixkosten, einnahmen, abos = [], vereine = [
       {/* KPI Cards */}
       <div className="flex flex-col gap-3">
         <div className="card flex items-center gap-3">
-          <div className="rounded-lg p-2.5 shrink-0" style={{ background: '#edf7f2' }}>
+          <div className="rounded-lg p-2.5 shrink-0" style={{ background: 'var(--hint-info-bg)' }}>
             <TrendingUp size={20} className="text-brand-500" />
           </div>
           <div className="min-w-0">
@@ -301,7 +301,7 @@ export default function Dashboard({ fixkosten, einnahmen, abos = [], vereine = [
         </div>
 
         <div className="card flex items-center gap-3">
-          <div className="rounded-lg p-2.5 shrink-0" style={{ background: '#ede6d8' }}>
+          <div className="rounded-lg p-2.5 shrink-0" style={{ background: 'var(--bg-warm-tint)' }}>
             <List size={20} className="text-navy-500" />
           </div>
           <div className="min-w-0">
@@ -312,7 +312,7 @@ export default function Dashboard({ fixkosten, einnahmen, abos = [], vereine = [
 
         <div className={`card flex items-center gap-3 ${sparBetrag < 0 ? 'border-red-200 bg-red-50' : ''}`}>
           <div className={`rounded-lg p-2.5 shrink-0 ${sparBetrag < 0 ? 'bg-red-100' : ''}`}
-            style={sparBetrag >= 0 ? { background: '#edf7f2' } : {}}>
+            style={sparBetrag >= 0 ? { background: 'var(--hint-info-bg)' } : {}}>
             <PiggyBank size={20} className={sparBetrag < 0 ? 'text-red-600' : 'text-brand-500'} />
           </div>
           <div className="min-w-0">
@@ -352,7 +352,7 @@ export default function Dashboard({ fixkosten, einnahmen, abos = [], vereine = [
             <p className="text-xs text-navy-400 mb-4">Gesamtes Jahr — inkl. Sondereinnahmen und Jahreskosten</p>
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={jahresChart} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8dece" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="monat" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} tickFormatter={v => v >= 1000 ? `${(v/1000).toFixed(0)}k` : `${v}€`} />
                 <Tooltip formatter={(v) => euro(v)} />

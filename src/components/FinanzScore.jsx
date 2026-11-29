@@ -134,10 +134,10 @@ function ScoreGauge({ score }) {
 }
 
 const EINBLICK_STILE = {
-  positiv:  { bg: 'border-brand-200', bgStyle: { background: '#edf7f2' }, icon: 'text-brand-500', titel: 'text-brand-700' },
+  positiv:  { bg: 'border-brand-200', bgStyle: { background: 'var(--hint-info-bg)' }, icon: 'text-brand-500', titel: 'text-brand-700' },
   warnung:  { bg: 'bg-amber-50 border-amber-200', bgStyle: {}, icon: 'text-amber-600', titel: 'text-amber-800' },
   kritisch: { bg: 'bg-red-50 border-red-200', bgStyle: {}, icon: 'text-red-600', titel: 'text-red-800' },
-  info:     { bg: 'border-navy-100', bgStyle: { background: '#faf8f4' }, icon: 'text-navy-400', titel: 'text-navy-700' },
+  info:     { bg: 'border-navy-100', bgStyle: { background: 'var(--bg-hover)' }, icon: 'text-navy-400', titel: 'text-navy-700' },
 }
 
 export default function FinanzScore({ fixkosten, einnahmen }) {
@@ -207,7 +207,7 @@ export default function FinanzScore({ fixkosten, einnahmen }) {
         </div>
       </div>
 
-      <div className="card text-xs text-navy-500" style={{ background: '#faf8f4' }}>
+      <div className="card text-xs text-navy-500" style={{ background: 'var(--bg-hover)' }}>
         <p className="font-semibold text-navy-700 mb-2">Wie wird der Score berechnet?</p>
         <div className="grid grid-cols-2 gap-1">
           <span>• Sparquote (≥20% = max. Punkte)</span>

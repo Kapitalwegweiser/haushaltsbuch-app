@@ -30,7 +30,7 @@ function gruppeVonKategorie(eintrag) {
 }
 
 function IntervallBadge({ intervall, abbuchungsmonat }) {
-  if (intervall === 'monatlich')     return <span className="text-xs px-2 py-0.5 rounded-full border" style={{ background: '#edf7f2', color: '#2e6b52', borderColor: '#c0dfd3' }}>Monatlich</span>
+  if (intervall === 'monatlich')     return <span className="text-xs px-2 py-0.5 rounded-full border" style={{ background: 'var(--hint-info-bg)', color: 'var(--hint-info-text)', borderColor: 'var(--hint-info-border)' }}>Monatlich</span>
   if (intervall === 'quartalsweise') return <span className="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">Quartalsweise</span>
   if (intervall === 'halbjaehrlich') return <span className="text-xs bg-orange-50 text-orange-700 border border-orange-200 px-2 py-0.5 rounded-full">Halbjährlich</span>
   if (intervall === 'jaehrlich')     return <span className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">Jährl. · {MONATE[(abbuchungsmonat ?? 1) - 1]}</span>
@@ -224,7 +224,7 @@ export default function FixkostenSeite({ fixkosten, setFixkosten }) {
             )}
           </div>
           {formular.betrag && !isNaN(formular.betrag) && +formular.betrag > 0 && (
-            <p className="text-xs text-navy-500 mt-3 rounded-lg px-3 py-2 inline-block" style={{ background: '#f7f3ed' }}>
+            <p className="text-xs text-navy-500 mt-3 rounded-lg px-3 py-2 inline-block" style={{ background: 'var(--bg-hover)' }}>
               ≈ {euro(monatlicherBetrag(+formular.betrag, formular.intervall))} / Monat
             </p>
           )}

@@ -80,7 +80,7 @@ export default function AppTour({ onSchliessen, userName }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(30,20,10,0.45)', backdropFilter: 'blur(4px)' }}>
-      <div className="relative w-full max-w-md rounded-3xl shadow-2xl overflow-hidden" style={{ background: '#faf8f4' }}>
+      <div className="relative w-full max-w-md rounded-3xl shadow-2xl overflow-hidden" style={{ background: 'var(--bg-hover)' }}>
 
         {/* Schließen */}
         <button
