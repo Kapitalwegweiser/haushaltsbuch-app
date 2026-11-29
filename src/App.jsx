@@ -23,7 +23,8 @@ import Onboarding from './components/Onboarding'
 import AppTour from './components/AppTour'
 import LoginSeite from './components/LoginSeite'
 import SyncErrorBanner from './components/SyncErrorBanner'
-import { Loader2, LogOut } from 'lucide-react'
+import { Loader2, LogOut, ShieldAlert } from 'lucide-react'
+import { useInaktivitaetsLogout } from './hooks/useInaktivitaetsLogout'
 
 function LadeScreen() {
   return (
@@ -38,6 +39,7 @@ function LadeScreen() {
 
 function AppInner() {
   const { user, loading: authLoading, abmelden, meldetSichAb } = useAuth()
+  const { warnungSichtbar, sekunden, verlaengern } = useInaktivitaetsLogout(abmelden)
   const [aktivesModul, setAktivesModul] = useState('startseite')
   const [aktiveSeite, setAktiveSeite]   = useState('liste')
   const [aktiveImmoId, setAktiveImmoId] = useState(null)
@@ -237,6 +239,30 @@ function AppInner() {
       )}
       {!sollteOnboardingZeigen && sollTourZeigen && (
         <AppTour onSchliessen={tourSchliessen} userName={user.user_metadata?.full_name} />
+      )}
+
+      {warnungSichtbar && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(30,20,10,0.6)' }}>
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center space-y-4">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto" style={{ background: '#fef3c7' }}>
+              <ShieldAlert size={28} className="text-amber-500" />
+            </div>
+            <div>
+              <h3 className="font-serif text-lg font-semibold text-navy-800 mb-1">Sitzung läuft ab</h3>
+              <p className="text-sm text-navy-500">
+                Du wirst in <span className="font-bold text-amber-600">{sekunden}</span> Sekunde{sekunden !== 1 ? 'n' : ''} automatisch abgemeldet.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <button onClick={abmelden} className="flex-1 py-2.5 rounded-xl text-sm text-navy-500 border border-navy-100 hover:bg-navy-50 transition-colors">
+                Jetzt abmelden
+              </button>
+              <button onClick={verlaengern} className="flex-1 py-2.5 rounded-xl text-sm text-white font-semibold transition-colors" style={{ background: '#2e6b52' }}>
+                Angemeldet bleiben
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       <Navigation
