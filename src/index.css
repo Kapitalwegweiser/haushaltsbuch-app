@@ -253,18 +253,63 @@
 /* Helle Gruppen-Header in Ausgaben/Versicherungen */
 .dark [style*="bg: '#edf7f2'"] { background: var(--bg-green-tint) !important; }
 
-/* Alle inline background styles mit hellen Farben abfangen */
-.dark [style*="background:#f"],
-.dark [style*="background: #f"] {
-  /* wird durch spezifischere Regeln oben überschrieben */
-}
-
-/* Versicherungen KPI-Karten (haben keine Tailwind-Klasse, nur inline style) */
-.dark .card [style*="background"] {
-  /* Karten-interne Hintergründe abdunkeln wenn nötig */
-}
-
 /* Optimierungshinweise Hintergrund */
-.dark .bg-red-50 { background: rgba(220,38,38,0.12) !important; }
+.dark .bg-red-50  { background: rgba(220,38,38,0.12) !important; }
 .dark .bg-amber-50 { background: rgba(201,162,39,0.12) !important; }
 .dark .bg-green-50 { background: rgba(46,107,82,0.12) !important; }
+
+/* ── Fehlende Inline-Hintergründe ── */
+/* Rot-Töne */
+.dark [style*="#fdecea"], .dark [style*="#fef2f2"],
+.dark [style*="#fee2e2"], .dark [style*="#fff0f0"] { background: rgba(220,38,38,0.12) !important; }
+.dark [style*="#f5b8b8"], .dark [style*="#fca5a5"] { background: rgba(220,38,38,0.22) !important; }
+
+/* Grün-Töne hell */
+.dark [style*="#f0fdf4"]                           { background: rgba(46,107,82,0.13) !important; }
+.dark [style*="#dcfce7"]                           { background: rgba(46,107,82,0.18) !important; }
+.dark [style*="#bbf7d0"]                           { background: rgba(46,107,82,0.25) !important; }
+.dark [style*="#c0dfd3"], .dark [style*="#c5e0d4"],
+.dark [style*="#a8d5be"]                           { background: rgba(46,107,82,0.22) !important; }
+
+/* Amber/Gelb-Töne */
+.dark [style*="#fef3c7"], .dark [style*="#fff8e6"],
+.dark [style*="#fffbeb"], .dark [style*="#fffdf5"],
+.dark [style*="#fff9ed"], .dark [style*="#fef9ed"],
+.dark [style*="#fdf8ed"]                           { background: rgba(201,162,39,0.13) !important; }
+.dark [style*="#fde68a"], .dark [style*="#f5dfa0"] { background: rgba(201,162,39,0.2) !important; }
+
+/* Lila-Töne */
+.dark [style*="#ede9fe"], .dark [style*="#f0eeff"] { background: rgba(91,79,168,0.18) !important; }
+
+/* Warme Weiß-Töne (nicht von #faf8f4 abgedeckt) */
+.dark [style*="#faf8f5"], .dark [style*="#fffdf5"] { background: var(--bg-hover) !important; }
+.dark [style*="#ffffff"], .dark [style*="background: white"],
+.dark [style*='background: "white"']               { background: var(--bg-card) !important; }
+.dark [style*="#fff'"]                             { background: var(--bg-card) !important; }
+
+/* Blau-Töne */
+.dark [style*="#b8dff0"], .dark [style*="#e8f5fc"] { background: rgba(26,126,168,0.15) !important; }
+.dark [style*="#dbeafe"], .dark [style*="#eff6ff"]  { background: rgba(37,99,235,0.13) !important; }
+
+/* ── Fehlende Border-Farben ── */
+.dark [style*="border-color: #c0dfd3"],
+.dark [style*="borderColor: #c0dfd3"]  { border-color: rgba(46,107,82,0.4) !important; }
+.dark [style*="#bbf7d0"]               { border-color: rgba(46,107,82,0.3) !important; }
+.dark [style*="#dcfce7"]               { border-color: rgba(46,107,82,0.25) !important; }
+.dark [style*="#fde68a"]               { border-color: rgba(201,162,39,0.35) !important; }
+.dark [style*="#f5b8b8"]               { border-color: rgba(220,38,38,0.3) !important; }
+.dark [style*="#f0e8dc"]               { border-color: var(--border) !important; }
+
+/* ── Badge-Textfarben auf hellen Badges ── */
+.dark [style*="color: #1f4d3a"]        { color: #6abf99 !important; }
+.dark [style*="color: #166534"]        { color: #6abf99 !important; }
+.dark [style*="color: #15803d"]        { color: #6abf99 !important; }
+.dark [style*="color: #92400e"]        { color: #f0c84a !important; }
+.dark [style*="color: #78350f"]        { color: #f0c84a !important; }
+
+/* text-navy-800 (dunkel, kaum sichtbar im Dark Mode) */
+.dark .text-navy-800 { color: var(--text-primary) !important; }
+.dark .text-green-700, .dark .text-green-800 { color: #6abf99 !important; }
+.dark .text-green-600 { color: #52b082 !important; }
+.dark .bg-green-700, .dark .bg-green-800 { background: rgba(46,107,82,0.9) !important; }
+.dark .border-green-200 { border-color: rgba(46,107,82,0.35) !important; }
