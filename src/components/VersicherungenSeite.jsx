@@ -208,8 +208,10 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
     return s + b
   }, 0)
 
-  const hinweise = ermittleHinweise(versicherungen, monatlichesEinkommen)
+  const alleHinweise = ermittleHinweise(versicherungen, monatlichesEinkommen)
+  const [ausgeblendet, setAusgeblendet] = useState(new Set())
   const [hinweiseOffen, setHinweiseOffen] = useState(true)
+  const hinweise = alleHinweise.filter((h, i) => !ausgeblendet.has(`${i}:${h.titel}`))
 
   function oeffneNeu() { setForm(LEER); setEditId(null); setFormOffen(true) }
   function oeffneEdit(v) { setForm({ ...LEER, ...v }); setEditId(v.id); setFormOffen(true) }
@@ -321,10 +323,11 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
               {hinweise.map((h, i) => {
                 const s = HINWEIS_STYLE[h.typ]
                 const HIcon = s.icon
+                const key = `${i}:${h.titel}`
                 return (
-                  <div key={i} className="px-5 py-3.5 flex gap-3" style={{ background: s.bg }}>
+                  <div key={key} className="px-5 py-3.5 flex gap-3 items-start" style={{ background: s.bg }}>
                     <HIcon size={16} style={{ color: s.farbe, marginTop: 2, flexShrink: 0 }} />
-                    <div>
+                    <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
                         <p className="text-sm font-semibold" style={{ color: s.farbe }}>{h.titel}</p>
                         <span className="text-xs px-2 py-0.5 rounded-full font-medium"
@@ -334,6 +337,13 @@ export default function VersicherungenSeite({ versicherungen, setVersicherungen,
                       </div>
                       <p className="text-xs leading-relaxed" style={{ color: s.farbe, opacity: 0.85 }}>{h.text}</p>
                     </div>
+                    <button
+                      onClick={() => setAusgeblendet(prev => new Set([...prev, key]))}
+                      className="shrink-0 mt-0.5 opacity-50 hover:opacity-100 transition-opacity"
+                      style={{ color: s.farbe }}
+                    >
+                      <X size={14} />
+                    </button>
                   </div>
                 )
               })}
