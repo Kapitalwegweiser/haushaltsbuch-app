@@ -84,7 +84,7 @@ function AppInner() {
   const [einnahmen,     setEinnahmen,     einnahmenLaden]     = useCloudCollection('einnahmen',     user?.id)
   const [fixkosten,     setFixkosten,     fixkostenLaden]     = useCloudCollection('fixkosten',     user?.id)
   const [immobilien,    setImmobilien,    immobilienLaden]    = useCloudJsonCollection('immobilien',    user?.id)
-  const [,, altVersicherungenLaden] = useCloudJsonCollection('versicherungen', user?.id)
+  const [versicherungenDetails, setVersicherungenDetails, versicherungenLaden] = useCloudJsonCollection('versicherungen', user?.id)
   const [altAbos,       setAltAbos,       altAbosLaden]       = useCloudJsonCollection('abos',          user?.id)
   const [altVereine,    setAltVereine,    altVereineLaden]     = useCloudJsonCollection('vereine',       user?.id)
 
@@ -137,7 +137,7 @@ function AppInner() {
   if (authLoading) return <LadeScreen />
   if (!user)       return <LoginSeite />
 
-  const dataLaden = einnahmenLaden || fixkostenLaden || immobilienLaden || altVersicherungenLaden || altAbosLaden || altVereineLaden
+  const dataLaden = einnahmenLaden || fixkostenLaden || immobilienLaden || versicherungenLaden || altAbosLaden || altVereineLaden
   if (dataLaden) return <LadeScreen />
 
   // Vereine = fixkosten-Einträge mit Vereinsbeitrag-Kategorie (single source of truth)
@@ -189,57 +189,30 @@ function AppInner() {
     })
   }
 
-  // Versicherungen = fixkosten-Einträge mit kategorieGruppe 'Versicherungen' (single source of truth)
-  const versicherungen = fixkosten
-    .filter(f => f.kategorieGruppe === 'Versicherungen')
-    .map(f => ({
-      id: f.id,
-      name: f.name,
-      kategorie: f._vKategorie || 'sonstiges',
-      anbieter: f._vAnbieter || '',
-      beitrag: f.betrag,
-      intervall: f.intervall,
-      police: f._vPolice || null,
-      notizen: f._vNotizen || '',
-      deckungsart: f._vDeckungsart || '',
-      krankenArt: f._vKrankenArt || '',
-      zusammenfassung: f._vZusammenfassung || null,
-    }))
+  // Versicherungen: Details aus JSON-Collection, Kern-Finanzdaten aus fixkosten
+  // fixkosten-Einträge liefern betrag/intervall für Ausgaben-Berechnung
+  // versicherungenDetails liefert alle weiteren Felder (anbieter, police, notizen, etc.)
+  const versicherungen = versicherungenDetails.map(v => {
+    const fk = fixkosten.find(f => f.id === v.id && f.kategorieGruppe === 'Versicherungen')
+    return { ...v, beitrag: fk ? fk.betrag : v.beitrag, intervall: fk ? fk.intervall : v.intervall }
+  })
 
   function setVersicherungen(updaterOrValue) {
+    const currentVers = versicherungenDetails
+    const newVers = typeof updaterOrValue === 'function' ? updaterOrValue(currentVers) : updaterOrValue
+    // Details in JSON-Collection speichern (alle Felder)
+    setVersicherungenDetails(newVers)
+    // Kern-Finanzdaten in fixkosten spiegeln (nur erlaubte Spalten)
     setFixkosten(prev => {
       const versIds = new Set(prev.filter(f => f.kategorieGruppe === 'Versicherungen').map(f => f.id))
-      const currentVers = prev
-        .filter(f => versIds.has(f.id))
-        .map(f => ({
-          id: f.id,
-          name: f.name,
-          kategorie: f._vKategorie || f.id,
-          anbieter: f._vAnbieter || '',
-          beitrag: f.betrag,
-          intervall: f.intervall,
-          police: f._vPolice || null,
-          notizen: f._vNotizen || '',
-          deckungsart: f._vDeckungsart || '',
-          krankenArt: f._vKrankenArt || '',
-          zusammenfassung: f._vZusammenfassung || null,
-        }))
-      const newVers = typeof updaterOrValue === 'function' ? updaterOrValue(currentVers) : updaterOrValue
       const nonVers = prev.filter(f => !versIds.has(f.id))
       const newVersFixkosten = newVers.map(v => ({
         id: v.id,
         name: v.name || v.anbieter || 'Versicherung',
-        kategorie: v.name || 'Versicherung',
+        kategorie: v.kategorie || 'sonstiges',
         kategorieGruppe: 'Versicherungen',
         betrag: parseFloat(v.beitrag) || 0,
         intervall: v.intervall || 'monatlich',
-        _vKategorie: v.kategorie,
-        _vAnbieter: v.anbieter,
-        _vPolice: v.police,
-        _vNotizen: v.notizen,
-        _vDeckungsart: v.deckungsart,
-        _vKrankenArt: v.krankenArt,
-        _vZusammenfassung: v.zusammenfassung,
       }))
       return [...nonVers, ...newVersFixkosten]
     })
