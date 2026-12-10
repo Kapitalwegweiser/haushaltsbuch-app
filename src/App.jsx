@@ -89,6 +89,30 @@ function AppInner() {
   const [altVereine,    setAltVereine,    altVereineLaden]     = useCloudJsonCollection('vereine',       user?.id)
 
 
+  // Einmalige Sync: versicherungen → fixkosten spiegeln (für Bestandskunden)
+  const versSyncDone = useRef(false)
+  useEffect(() => {
+    if (versicherungenLaden || fixkostenLaden || versSyncDone.current) return
+    versSyncDone.current = true
+    if (versicherungenDetails.length === 0) return
+    const versInFixkosten = new Set(
+      fixkosten.filter(f => f.kategorieGruppe === 'Versicherungen').map(f => f.id)
+    )
+    const fehlende = versicherungenDetails.filter(v => !versInFixkosten.has(v.id))
+    if (fehlende.length === 0) return
+    setFixkosten(prev => [
+      ...prev,
+      ...fehlende.map(v => ({
+        id: v.id,
+        name: v.name || v.anbieter || 'Versicherung',
+        kategorie: v.kategorie || 'sonstiges',
+        kategorieGruppe: 'Versicherungen',
+        betrag: parseFloat(v.beitrag) || 0,
+        intervall: v.intervall || 'monatlich',
+      })),
+    ])
+  }, [versicherungenLaden, fixkostenLaden]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // Einmalige Migration: alte abos-Sammlung → fixkosten
   const aboMigrationDone = useRef(false)
   useEffect(() => {
