@@ -166,8 +166,11 @@ export default function TrackerSeite({
               <div>
                 <label className="label">{anbieterLabel}</label>
                 {kategorienOptionen ? (
-                  <select className="input" value={form.anbieter} onChange={e => setForm(f => ({ ...f, anbieter: e.target.value }))}>
-                    {kategorienOptionen.map(k => <option key={k} value={k}>{k}</option>)}
+                  <select className="input" value={form.anbieter}
+                    size={1}
+                    onChange={e => setForm(f => ({ ...f, anbieter: e.target.value }))}
+                    style={{ WebkitAppearance: 'menulist', appearance: 'menulist' }}>
+                    {[...kategorienOptionen].map(k => <option key={k} value={k}>{k}</option>)}
                   </select>
                 ) : (
                   <input className="input" placeholder="z. B. Netflix GmbH, Vereinsname…"

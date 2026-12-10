@@ -3,7 +3,7 @@ export const FIXKOSTEN_KATEGORIEN = [
   { gruppe: 'Mobilität', eintraege: ['Kfz-Versicherung', 'Kfz-Steuer', 'Leasing-Rate', 'Autokredit', 'ÖPNV-Ticket / Monatsabo', 'Fahrkarte / Jobticket'] },
   { gruppe: 'Versicherungen', eintraege: ['Krankenversicherung', 'Private Krankenversicherung (PKV)', 'Pflegeversicherung', 'Haftpflichtversicherung', 'Berufsunfähigkeitsversicherung', 'Lebensversicherung', 'Unfallversicherung', 'Rechtsschutzversicherung', 'Reisekrankenversicherung'] },
   { gruppe: 'Vorsorge & Sparen', eintraege: ['Riester-Rente', 'Rürup-Rente', 'Betriebliche Altersvorsorge', 'ETF-Sparplan', 'Aktien-Sparplan', 'Tagesgeld-Sparplan', 'Bausparvertrag'] },
-  { gruppe: 'Abonnements & Medien', eintraege: ['Netflix', 'Disney+', 'Amazon Prime', 'Spotify', 'Apple Music', 'YouTube Premium', 'Zeitschriften-Abo', 'Zeitung', 'Sonstiges'] },
+  { gruppe: 'Abonnements & Medien', eintraege: ['Sonstiges', 'Netflix', 'Disney+', 'Amazon Prime', 'Spotify', 'Apple Music', 'YouTube Premium', 'Zeitschriften-Abo', 'Zeitung'] },
   { gruppe: 'Gesundheit & Fitness', eintraege: ['Fitnessstudio', 'Krankenzusatzversicherung', 'Physiotherapie', 'Medikamente (regelmäßig)'] },
   { gruppe: 'Kredite & Schulden', eintraege: ['Ratenkredit', 'Studienkredit', 'Konsumentenkredit', 'Kreditkartengebühr'] },
   { gruppe: 'Kinder & Familie', eintraege: ['Kita / Kindergarten', 'Schulmaterial / Nachhilfe', 'Vereinsbeitrag', 'Unterhalt'] },
