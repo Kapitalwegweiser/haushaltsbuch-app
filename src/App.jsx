@@ -84,9 +84,39 @@ function AppInner() {
   const [einnahmen,     setEinnahmen,     einnahmenLaden]     = useCloudCollection('einnahmen',     user?.id)
   const [fixkosten,     setFixkosten,     fixkostenLaden]     = useCloudCollection('fixkosten',     user?.id)
   const [immobilien,    setImmobilien,    immobilienLaden]    = useCloudJsonCollection('immobilien',    user?.id)
-  const [versicherungen, setVersicherungen, versicherungenLaden] = useCloudJsonCollection('versicherungen', user?.id)
+  const [altVersicherungen, setAltVersicherungen, altVersicherungenLaden] = useCloudJsonCollection('versicherungen', user?.id)
   const [altAbos,       setAltAbos,       altAbosLaden]       = useCloudJsonCollection('abos',          user?.id)
   const [altVereine,    setAltVereine,    altVereineLaden]     = useCloudJsonCollection('vereine',       user?.id)
+
+  // Einmalige Migration: alte versicherungen-Sammlung → fixkosten
+  const versicherungMigrationDone = useRef(false)
+  useEffect(() => {
+    if (altVersicherungenLaden || fixkostenLaden || versicherungMigrationDone.current) return
+    versicherungMigrationDone.current = true
+    if (altVersicherungen.length === 0) return
+    setFixkosten(prev => {
+      const existingIds = new Set(prev.map(f => f.id))
+      const toAdd = altVersicherungen
+        .filter(v => !existingIds.has(v.id))
+        .map(v => ({
+          id: v.id,
+          name: v.name || v.anbieter || 'Versicherung',
+          kategorie: v.name || 'Versicherung',
+          kategorieGruppe: 'Versicherungen',
+          betrag: parseFloat(v.beitrag) || 0,
+          intervall: v.intervall || 'monatlich',
+          // Versicherungs-spezifische Felder erhalten
+          _vAnbieter: v.anbieter,
+          _vPolice: v.police,
+          _vNotizen: v.notizen,
+          _vDeckungsart: v.deckungsart,
+          _vKrankenArt: v.krankenArt,
+          _vZusammenfassung: v.zusammenfassung,
+        }))
+      return toAdd.length > 0 ? [...prev, ...toAdd] : prev
+    })
+    setAltVersicherungen([])
+  }, [altVersicherungenLaden, fixkostenLaden]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Einmalige Migration: alte abos-Sammlung → fixkosten
   const aboMigrationDone = useRef(false)
@@ -136,7 +166,7 @@ function AppInner() {
   if (authLoading) return <LadeScreen />
   if (!user)       return <LoginSeite />
 
-  const dataLaden = einnahmenLaden || fixkostenLaden || immobilienLaden || versicherungenLaden || altAbosLaden || altVereineLaden
+  const dataLaden = einnahmenLaden || fixkostenLaden || immobilienLaden || altVersicherungenLaden || altAbosLaden || altVereineLaden
   if (dataLaden) return <LadeScreen />
 
   // Vereine = fixkosten-Einträge mit Vereinsbeitrag-Kategorie (single source of truth)
@@ -185,6 +215,62 @@ function AppInner() {
         intervall: a.intervall || 'monatlich',
       }))
       return [...nonAbos, ...newAboFixkosten]
+    })
+  }
+
+  // Versicherungen = fixkosten-Einträge mit kategorieGruppe 'Versicherungen' (single source of truth)
+  const versicherungen = fixkosten
+    .filter(f => f.kategorieGruppe === 'Versicherungen')
+    .map(f => ({
+      id: f.id,
+      name: f.name,
+      kategorie: f._vKategorie || 'sonstiges',
+      anbieter: f._vAnbieter || '',
+      beitrag: f.betrag,
+      intervall: f.intervall,
+      police: f._vPolice || null,
+      notizen: f._vNotizen || '',
+      deckungsart: f._vDeckungsart || '',
+      krankenArt: f._vKrankenArt || '',
+      zusammenfassung: f._vZusammenfassung || null,
+    }))
+
+  function setVersicherungen(updaterOrValue) {
+    setFixkosten(prev => {
+      const versIds = new Set(prev.filter(f => f.kategorieGruppe === 'Versicherungen').map(f => f.id))
+      const currentVers = prev
+        .filter(f => versIds.has(f.id))
+        .map(f => ({
+          id: f.id,
+          name: f.name,
+          kategorie: f._vKategorie || f.id,
+          anbieter: f._vAnbieter || '',
+          beitrag: f.betrag,
+          intervall: f.intervall,
+          police: f._vPolice || null,
+          notizen: f._vNotizen || '',
+          deckungsart: f._vDeckungsart || '',
+          krankenArt: f._vKrankenArt || '',
+          zusammenfassung: f._vZusammenfassung || null,
+        }))
+      const newVers = typeof updaterOrValue === 'function' ? updaterOrValue(currentVers) : updaterOrValue
+      const nonVers = prev.filter(f => !versIds.has(f.id))
+      const newVersFixkosten = newVers.map(v => ({
+        id: v.id,
+        name: v.name || v.anbieter || 'Versicherung',
+        kategorie: v.name || 'Versicherung',
+        kategorieGruppe: 'Versicherungen',
+        betrag: parseFloat(v.beitrag) || 0,
+        intervall: v.intervall || 'monatlich',
+        _vKategorie: v.kategorie,
+        _vAnbieter: v.anbieter,
+        _vPolice: v.police,
+        _vNotizen: v.notizen,
+        _vDeckungsart: v.deckungsart,
+        _vKrankenArt: v.krankenArt,
+        _vZusammenfassung: v.zusammenfassung,
+      }))
+      return [...nonVers, ...newVersFixkosten]
     })
   }
 
